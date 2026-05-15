@@ -1,0 +1,28 @@
+{
+  "keywords": [
+    "weather",
+    "forecast",
+    "storm",
+    "temperature",
+    "rain",
+    "NOAA",
+    "ECMWF",
+    "Polymarket",
+    "climate",
+    "prediction market"
+  ],
+  "sources": [
+    {
+      "name": "NOAA News",
+      "url": "https://www.noaa.gov/rss.xml"
+    },
+    {
+      "name": "Google News: weather prediction markets",
+      "url": "https://news.google.com/rss/search?q=weather%20prediction%20markets%20OR%20Polymarket%20weather&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "Google News: severe weather data",
+      "url": "https://news.google.com/rss/search?q=severe%20weather%20forecast%20data%20NOAA%20ECMWF&hl=en-US&gl=US&ceid=US:en"
+    }
+  ]
+}

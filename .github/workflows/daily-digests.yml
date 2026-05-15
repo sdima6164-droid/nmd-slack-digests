@@ -1,0 +1,36 @@
+name: Daily Slack digests
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  post-digests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run tests
+        run: python -m unittest discover -v
+
+      - name: Post weather digest
+        env:
+          SLACK_WEBHOOK_WEATHER: ${{ secrets.SLACK_WEBHOOK_WEATHER }}
+        run: python -m src.digests weather
+
+      - name: Post AI engineering YouTube digest
+        env:
+          SLACK_WEBHOOK_AI_YOUTUBE: ${{ secrets.SLACK_WEBHOOK_AI_YOUTUBE }}
+        run: python -m src.digests youtube
+
+      - name: Post project ideas digest
+        env:
+          SLACK_WEBHOOK_IDEAS: ${{ secrets.SLACK_WEBHOOK_IDEAS }}
+        run: python -m src.digests ideas

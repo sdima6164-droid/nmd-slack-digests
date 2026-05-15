@@ -1,0 +1,1 @@
+"""Free Slack digest runner."""
