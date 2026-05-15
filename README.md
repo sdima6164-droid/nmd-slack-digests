@@ -5,7 +5,7 @@ This repo runs daily Slack digests from GitHub Actions without paid hosting and 
 ## What It Posts
 
 - `weather`: weather project news and signals.
-- `youtube`: AI engineering YouTube/RSS digest in RU/EN.
+- `youtube`: AI agents, official AI product news, practical automation, and AI project monetization digest in RU/EN.
 - `ideas`: practical project ideas from `config/ideas.json`.
 
 ## Slack Setup
@@ -47,11 +47,13 @@ python -m src.digests ideas --dry-run
 ## Customize Sources
 
 - Weather sources: `config/weather_sources.json`
-- AI/YouTube sources: `config/youtube_sources.json`
+- AI agents and monetization sources: `config/youtube_sources.json`
 - Ideas: `config/ideas.json`
 - Weather project note: `project_notes/weather_project.md`
 
-YouTube supports channel RSS feeds in this format:
+The AI digest is intentionally source-based, not hype-based. It currently watches official/product feeds such as GitHub Changelog, LangChain, Hugging Face, NVIDIA, AWS ML, Microsoft AI, plus Google News RSS searches for practical agents, phone/email/customer-support automation, and AI monetization case studies.
+
+You can still add trusted YouTube channels later. YouTube supports channel RSS feeds in this format:
 
 ```text
 https://www.youtube.com/feeds/videos.xml?channel_id=CHANNEL_ID

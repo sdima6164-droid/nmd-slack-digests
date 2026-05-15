@@ -7,6 +7,7 @@ from src.digests import (
     DigestItem,
     build_ideas_message,
     fetch_url,
+    filter_items,
     format_items,
     parse_rss,
     pick_daily_ideas,
@@ -50,6 +51,30 @@ class DigestTests(unittest.TestCase):
         score = score_item(item, ["ai", "agent", "rag", "eval"])
 
         self.assertGreaterEqual(score, 4)
+
+    def test_filter_items_requires_useful_terms_and_blocks_noise(self):
+        useful = DigestItem(
+            title="How to build autonomous AI agents for email and calls",
+            url="https://example.com/useful",
+            source="Source",
+            published=None,
+            summary="Production workflow for delegation and customer support.",
+        )
+        noisy = DigestItem(
+            title="Funny AI meme compilation",
+            url="https://example.com/noise",
+            source="Source",
+            published=None,
+            summary="Entertainment only.",
+        )
+
+        result = filter_items(
+            [useful, noisy],
+            required_any=["agent", "automation", "email", "calls"],
+            deny_keywords=["meme", "funny", "entertainment"],
+        )
+
+        self.assertEqual(result, [useful])
 
     def test_format_items_uses_slack_links_and_limit(self):
         items = [

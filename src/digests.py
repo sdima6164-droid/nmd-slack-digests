@@ -145,6 +145,20 @@ def score_item(item: DigestItem, keywords: list[str]) -> int:
     return score
 
 
+def filter_items(items: list[DigestItem], required_any: list[str] | None = None, deny_keywords: list[str] | None = None) -> list[DigestItem]:
+    required_any = required_any or []
+    deny_keywords = deny_keywords or []
+    filtered: list[DigestItem] = []
+    for item in items:
+        haystack = f"{item.title} {item.summary} {item.source}".lower()
+        if deny_keywords and any(keyword.lower() in haystack for keyword in deny_keywords):
+            continue
+        if required_any and not any(keyword.lower() in haystack for keyword in required_any):
+            continue
+        filtered.append(item)
+    return filtered
+
+
 def dedupe_items(items: list[DigestItem]) -> list[DigestItem]:
     seen: set[str] = set()
     unique: list[DigestItem] = []
@@ -177,6 +191,11 @@ def collect_items(sources: list[dict], keywords: list[str], max_per_source: int 
 
     unique = dedupe_items(all_items)
     return sorted(unique, key=lambda item: (score_item(item, keywords), item.published or dt.datetime.min.replace(tzinfo=dt.timezone.utc)), reverse=True)
+
+
+def collect_configured_items(config: dict, max_per_source: int = 8) -> list[DigestItem]:
+    items = collect_items(config["sources"], config["keywords"], max_per_source=max_per_source)
+    return filter_items(items, config.get("required_any"), config.get("deny_keywords"))
 
 
 def slack_link(url: str, title: str) -> str:
@@ -245,7 +264,7 @@ def post_to_slack(webhook_url: str, message: str) -> None:
 
 def build_weather_message() -> str:
     config = load_json(ROOT / "config" / "weather_sources.json")
-    items = collect_items(config["sources"], config["keywords"])
+    items = collect_configured_items(config)
     notes_path = ROOT / "project_notes" / "weather_project.md"
     note = notes_path.read_text(encoding="utf-8").strip() if notes_path.exists() else ""
     footer = "обновить проектные заметки и добавить новый источник сигнала."
@@ -256,8 +275,8 @@ def build_weather_message() -> str:
 
 def build_youtube_message() -> str:
     config = load_json(ROOT / "config" / "youtube_sources.json")
-    items = collect_items(config["sources"], config["keywords"], max_per_source=5)
-    return format_items("AI engineering YouTube", items, "сохранить 1-2 видео в watchlist и превратить лучший инсайт в эксперимент.", limit=8)
+    items = collect_configured_items(config, max_per_source=5)
+    return format_items("AI agents & monetization radar", items, "выбрать 1 практический материал и превратить его в эксперимент для NMD или личной автоматизации.", limit=8)
 
 
 def build_project_ideas_message() -> str:

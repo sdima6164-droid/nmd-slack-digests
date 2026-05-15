@@ -1,33 +1,115 @@
 {
   "keywords": [
-    "AI",
     "agent",
     "agents",
-    "LLM",
+    "autonomous",
+    "automation",
+    "workflow",
+    "operator",
+    "computer use",
+    "browser use",
+    "voice",
+    "phone",
+    "calls",
+    "email",
+    "inbox",
+    "customer support",
+    "delegation",
+    "tools",
+    "function calling",
+    "MCP",
     "RAG",
     "eval",
-    "coding",
-    "engineering",
-    "developer",
-    "automation",
+    "production",
+    "startup",
+    "SaaS",
+    "monetization",
+    "revenue",
+    "case study",
+    "AI business",
     "Claude Code",
     "Codex",
-    "OpenAI",
+    "GitHub Copilot"
+  ],
+  "required_any": [
+    "agent",
+    "agents",
+    "automation",
     "workflow",
-    "production"
+    "operator",
+    "computer use",
+    "browser",
+    "voice",
+    "phone",
+    "calls",
+    "email",
+    "inbox",
+    "customer support",
+    "startup",
+    "SaaS",
+    "monetization",
+    "revenue",
+    "AI business",
+    "Claude Code",
+    "Codex",
+    "Copilot"
+  ],
+  "deny_keywords": [
+    "meme",
+    "funny",
+    "compilation",
+    "reaction",
+    "drama",
+    "celebrity",
+    "movie",
+    "music",
+    "gameplay",
+    "entertainment only"
   ],
   "sources": [
     {
-      "name": "YouTube search: AI engineering",
-      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZHmQk67mSJgfCCTn7xBfew"
+      "name": "GitHub Changelog: Copilot",
+      "url": "https://github.blog/changelog/label/copilot/feed/"
     },
     {
-      "name": "Google News: AI engineering YouTube",
-      "url": "https://news.google.com/rss/search?q=YouTube%20AI%20engineering%20LLM%20agents%20coding%20workflow&hl=en-US&gl=US&ceid=US:en"
+      "name": "GitHub Changelog",
+      "url": "https://github.blog/changelog/feed/"
     },
     {
-      "name": "Google News: Russian AI engineering YouTube",
-      "url": "https://news.google.com/rss/search?q=YouTube%20%D0%98%D0%98%20%D0%B8%D0%BD%D0%B6%D0%B5%D0%BD%D0%B5%D1%80%D0%B8%D1%8F%20LLM%20%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D1%8B%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5&hl=ru&gl=RU&ceid=RU:ru"
+      "name": "LangChain Blog",
+      "url": "https://blog.langchain.com/rss/"
+    },
+    {
+      "name": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/feed.xml"
+    },
+    {
+      "name": "NVIDIA Technical Blog",
+      "url": "https://developer.nvidia.com/blog/feed/"
+    },
+    {
+      "name": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/feed/"
+    },
+    {
+      "name": "Microsoft AI Blog",
+      "url": "https://blogs.microsoft.com/ai/feed/"
+    },
+    {
+      "name": "Google News: official agent releases",
+      "url": "https://news.google.com/rss/search?q=(site%3Aopenai.com%2Fnews%20OR%20site%3Aanthropic.com%2Fnews%20OR%20site%3Adeepmind.google)%20(agent%20OR%20operator%20OR%20automation%20OR%20computer%20use%20OR%20voice%20OR%20email)&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "Google News: practical AI agents",
+      "url": "https://news.google.com/rss/search?q=(AI%20agents%20OR%20autonomous%20agents)%20(email%20OR%20phone%20calls%20OR%20customer%20support%20OR%20browser%20automation%20OR%2024%2F7%20automation)&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "Google News: AI project monetization",
+      "url": "https://news.google.com/rss/search?q=(AI%20startup%20OR%20AI%20SaaS%20OR%20AI%20business)%20(revenue%20OR%20monetization%20OR%20case%20study%20OR%20profitable%20project)&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "Google News RU: практические AI агенты",
+      "url": "https://news.google.com/rss/search?q=(AI%20%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D1%8B%20OR%20%D0%98%D0%98%20%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D1%8B)%20(%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%20OR%20%D0%BF%D0%BE%D1%87%D1%82%D0%B0%20OR%20%D0%B7%D0%B2%D0%BE%D0%BD%D0%BA%D0%B8%20OR%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81)&hl=ru&gl=RU&ceid=RU:ru"
     }
   ]
 }
