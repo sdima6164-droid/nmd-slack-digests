@@ -76,6 +76,16 @@ class DigestTests(unittest.TestCase):
 
         self.assertEqual(result, [useful])
 
+    def test_filter_items_removes_stale_published_items(self):
+        now = dt.datetime(2026, 5, 18, 6, 0, tzinfo=dt.timezone.utc)
+        fresh = DigestItem("Fresh agent update", "https://example.com/fresh", "A", now - dt.timedelta(hours=3), "")
+        stale = DigestItem("Old agent update", "https://example.com/stale", "A", now - dt.timedelta(days=10), "")
+        undated = DigestItem("Undated agent update", "https://example.com/undated", "A", None, "")
+
+        result = filter_items([fresh, stale, undated], required_any=["agent"], max_age_days=3, now=now)
+
+        self.assertEqual(result, [fresh])
+
     def test_format_items_uses_slack_links_and_limit(self):
         items = [
             DigestItem("First item", "https://example.com/1", "A", None, "Useful summary"),
@@ -86,6 +96,7 @@ class DigestTests(unittest.TestCase):
 
         self.assertIn("*Digest*", message)
         self.assertIn("<https://example.com/1|First item>", message)
+        self.assertIn("*Краткий итог:*", message)
         self.assertNotIn("Second item", message)
 
     def test_pick_daily_ideas_is_stable_for_date(self):
@@ -97,9 +108,11 @@ class DigestTests(unittest.TestCase):
         ]
 
         day = dt.date(2026, 5, 15)
+        next_day = dt.date(2026, 5, 16)
 
-        self.assertEqual(pick_daily_ideas(ideas, day), pick_daily_ideas(ideas, day))
+        self.assertEqual(pick_daily_ideas(ideas, day, count=2), pick_daily_ideas(ideas, day, count=2))
         self.assertEqual(len(pick_daily_ideas(ideas, day, count=3)), 3)
+        self.assertNotEqual(pick_daily_ideas(ideas, day, count=2), pick_daily_ideas(ideas, next_day, count=2))
 
     def test_build_ideas_message_contains_mvp_fields(self):
         ideas = [
@@ -117,6 +130,7 @@ class DigestTests(unittest.TestCase):
 
         self.assertIn("*Weather ops radar*", message)
         self.assertIn("*MVP:* One dashboard.", message)
+        self.assertIn("*Краткий итог:*", message)
         self.assertIn("Define signals", message)
 
     def test_fetch_url_retries_with_unverified_ssl_on_cert_failure(self):

@@ -66,6 +66,8 @@
     "gameplay",
     "entertainment only"
   ],
+  "max_age_days": 3,
+  "include_undated": false,
   "sources": [
     {
       "name": "GitHub Changelog: Copilot",

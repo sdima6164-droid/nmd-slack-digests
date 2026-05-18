@@ -11,6 +11,8 @@
     "climate",
     "prediction market"
   ],
+  "max_age_days": 3,
+  "include_undated": false,
   "sources": [
     {
       "name": "NOAA News",

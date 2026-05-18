@@ -33,7 +33,7 @@ Slack webhook docs: https://docs.slack.dev/messaging/sending-messages-using-inco
 5. Add the three Slack webhook secrets.
 6. Open `Actions` and enable workflows if GitHub asks.
 
-The workflow runs at `06:00 UTC`, which is `09:00 MSK`.
+The workflow is scheduled for `06:17 UTC`, which is `09:17 MSK`. GitHub Actions scheduled workflows can be delayed by GitHub's queue, so this is a target time rather than a hard real-time guarantee.
 
 ## Local Dry Run
 
@@ -51,7 +51,7 @@ python -m src.digests ideas --dry-run
 - Ideas: `config/ideas.json`
 - Weather project note: `project_notes/weather_project.md`
 
-The AI digest is intentionally source-based, not hype-based. It currently watches official/product feeds such as GitHub Changelog, LangChain, Hugging Face, NVIDIA, AWS ML, Microsoft AI, plus Google News RSS searches for practical agents, phone/email/customer-support automation, and AI monetization case studies.
+The AI digest is intentionally source-based, not hype-based. It currently watches official/product feeds such as GitHub Changelog, LangChain, Hugging Face, NVIDIA, AWS ML, Microsoft AI, plus Google News RSS searches for practical agents, phone/email/customer-support automation, and AI monetization case studies. It filters out items older than 3 days so the daily post does not keep repeating the same stale links.
 
 You can still add trusted YouTube channels later. YouTube supports channel RSS feeds in this format:
 

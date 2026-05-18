@@ -6,7 +6,6 @@ import email.utils
 import html
 import json
 import os
-import random
 import ssl
 import sys
 import textwrap
@@ -145,9 +144,17 @@ def score_item(item: DigestItem, keywords: list[str]) -> int:
     return score
 
 
-def filter_items(items: list[DigestItem], required_any: list[str] | None = None, deny_keywords: list[str] | None = None) -> list[DigestItem]:
+def filter_items(
+    items: list[DigestItem],
+    required_any: list[str] | None = None,
+    deny_keywords: list[str] | None = None,
+    max_age_days: int | None = None,
+    now: dt.datetime | None = None,
+    include_undated: bool = False,
+) -> list[DigestItem]:
     required_any = required_any or []
     deny_keywords = deny_keywords or []
+    now = now or dt.datetime.now(dt.timezone.utc)
     filtered: list[DigestItem] = []
     for item in items:
         haystack = f"{item.title} {item.summary} {item.source}".lower()
@@ -155,6 +162,11 @@ def filter_items(items: list[DigestItem], required_any: list[str] | None = None,
             continue
         if required_any and not any(keyword.lower() in haystack for keyword in required_any):
             continue
+        if max_age_days is not None:
+            if item.published is None and not include_undated:
+                continue
+            if item.published is not None and now - item.published > dt.timedelta(days=max_age_days):
+                continue
         filtered.append(item)
     return filtered
 
@@ -195,7 +207,13 @@ def collect_items(sources: list[dict], keywords: list[str], max_per_source: int 
 
 def collect_configured_items(config: dict, max_per_source: int = 8) -> list[DigestItem]:
     items = collect_items(config["sources"], config["keywords"], max_per_source=max_per_source)
-    return filter_items(items, config.get("required_any"), config.get("deny_keywords"))
+    return filter_items(
+        items,
+        config.get("required_any"),
+        config.get("deny_keywords"),
+        max_age_days=config.get("max_age_days"),
+        include_undated=config.get("include_undated", False),
+    )
 
 
 def slack_link(url: str, title: str) -> str:
@@ -210,6 +228,15 @@ def short_summary(value: str, max_len: int = 180) -> str:
     return value[: max_len - 1].rstrip() + "…"
 
 
+def build_brief_summary(items: list[DigestItem], empty_summary: str) -> str:
+    if not items:
+        return empty_summary
+    titles = [item.title.rstrip(".") for item in items[:3]]
+    if len(titles) == 1:
+        return f"Главный сигнал: {titles[0]}."
+    return "Главные сигналы: " + "; ".join(titles) + "."
+
+
 def format_items(title: str, items: list[DigestItem], footer: str, limit: int = 6) -> str:
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).strftime("%Y-%m-%d")
     lines = [f"*{title}* — {today}", ""]
@@ -220,15 +247,16 @@ def format_items(title: str, items: list[DigestItem], footer: str, limit: int = 
         suffix = f" — {summary}" if summary else ""
         lines.append(f"{index}. {slack_link(item.url, item.title)}")
         lines.append(f"   Источник: {item.source}{suffix}")
-    lines.extend(["", f"*Что сделать дальше:* {footer}"])
+    lines.extend(["", f"*Краткий итог:* {build_brief_summary(items[:limit], 'Свежих материалов по заданным фильтрам сегодня не найдено.')}"])
+    lines.append(f"*Что сделать дальше:* {footer}")
     return "\n".join(lines)
 
 
 def pick_daily_ideas(ideas: list[dict], day: dt.date, count: int = 3) -> list[dict]:
-    rng = random.Random(day.isoformat())
-    shuffled = list(ideas)
-    rng.shuffle(shuffled)
-    return shuffled[: min(count, len(shuffled))]
+    if not ideas:
+        return []
+    start = (day.toordinal() * count) % len(ideas)
+    return [ideas[(start + offset) % len(ideas)] for offset in range(min(count, len(ideas)))]
 
 
 def build_ideas_message(ideas: list[dict], day: dt.date) -> str:
@@ -245,6 +273,11 @@ def build_ideas_message(ideas: list[dict], day: dt.date) -> str:
                 f"   *Первые шаги:* {steps}",
             ]
         )
+    if ideas:
+        titles = "; ".join(idea["title"] for idea in ideas[:3])
+        lines.extend(["", f"*Краткий итог:* Сегодняшние идеи: {titles}."])
+    else:
+        lines.extend(["", "*Краткий итог:* Сегодня нет идей в конфиге, нужно расширить `config/ideas.json`."])
     return "\n".join(lines)
 
 
