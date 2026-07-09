@@ -1,4 +1,4 @@
-name: Daily Slack digests
+name: Daily Discord project ideas
 
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  post-digests:
+  post-project-ideas:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -20,17 +20,7 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -v
 
-      - name: Post weather digest
+      - name: Post project ideas digest to Discord
         env:
-          SLACK_WEBHOOK_WEATHER: ${{ secrets.SLACK_WEBHOOK_WEATHER }}
-        run: python -m src.digests weather
-
-      - name: Post AI engineering YouTube digest
-        env:
-          SLACK_WEBHOOK_AI_YOUTUBE: ${{ secrets.SLACK_WEBHOOK_AI_YOUTUBE }}
-        run: python -m src.digests youtube
-
-      - name: Post project ideas digest
-        env:
-          SLACK_WEBHOOK_IDEAS: ${{ secrets.SLACK_WEBHOOK_IDEAS }}
+          DISCORD_WEBHOOK_IDEAS: ${{ secrets.DISCORD_WEBHOOK_IDEAS }}
         run: python -m src.digests ideas

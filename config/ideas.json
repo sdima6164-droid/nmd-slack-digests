@@ -4,7 +4,7 @@
     "problem": "Сигналы о погоде, рынках и рисках разбросаны по разным источникам.",
     "mvp": "Ежедневный dashboard с погодными отклонениями, вероятностями и ссылками на рынки.",
     "why_now": "Публичные погодные данные и автоматизация стали достаточно доступными.",
-    "dependencies": "NOAA/Open-Meteo API, RSS, SQLite, Slack webhook.",
+    "dependencies": "NOAA/Open-Meteo API, RSS, SQLite, Discord webhook.",
     "first_steps": ["Собрать 5 сигналов, которые реально влияют на решение", "Сделать cron-таблицу с ежедневной оценкой"]
   },
   {
@@ -12,7 +12,7 @@
     "problem": "Малый бизнес теряет заявки, когда никто не отвечает на звонки и сообщения.",
     "mvp": "Бот принимает форму заявки, классифицирует запрос и отправляет владельцу короткую карточку.",
     "why_now": "Голосовые агенты и webhook-интеграции стали достаточно доступными для MVP.",
-    "dependencies": "Twilio/телефония, email, Google Sheets, Slack webhook.",
+    "dependencies": "Twilio/телефония, email, Google Sheets, Discord webhook.",
     "first_steps": ["Выбрать одну нишу: клиника, ремонт, салон", "Собрать скрипт обработки 10 типовых запросов"]
   },
   {
@@ -20,7 +20,7 @@
     "problem": "В почте и рабочих чатах легко терять обещания, ссылки и follow-up задачи.",
     "mvp": "Скрипт ищет триггеры задач и формирует ежедневный список действий.",
     "why_now": "Даже простая автоматизация inbox triage экономит время каждый день.",
-    "dependencies": "Gmail/Slack export, локальный JSON, GitHub Actions.",
+    "dependencies": "Gmail/Discord export, локальный JSON, GitHub Actions.",
     "first_steps": ["Определить словарь триггеров: нужно, обещал, дедлайн", "Сделать daily digest в отдельный канал"]
   },
   {
@@ -28,7 +28,7 @@
     "problem": "Полезные видео быстро тонут в шуме и рекомендациях.",
     "mvp": "Ежедневный список материалов с тегами: agents, infra, evals, product, tooling.",
     "why_now": "RSS и news search позволяют бесплатно собрать рабочий learning radar.",
-    "dependencies": "RSS, Google News, Slack webhook.",
+    "dependencies": "RSS, Google News, Discord webhook.",
     "first_steps": ["Собрать доверенные источники", "Добавить keyword scoring и анти-хайп фильтр"]
   },
   {
@@ -37,14 +37,14 @@
     "mvp": "Markdown-журнал с полями: решение, причина, риск, дата ревизии.",
     "why_now": "Маленькая дисциплина решений резко улучшает качество проектов.",
     "dependencies": "Git repo, Markdown, GitHub Actions reminders.",
-    "first_steps": ["Создать шаблон записи решения", "Настроить ежедневное Slack-напоминание"]
+    "first_steps": ["Создать шаблон записи решения", "Настроить ежедневное Discord-напоминание"]
   },
   {
     "title": "Local business signal scanner",
     "problem": "Идеи для локальных сервисов появляются из повторяющихся жалоб, но их никто не собирает.",
     "mvp": "Поиск по локальным новостям с тегами боли: очередь, доставка, ремонт, запись.",
     "why_now": "Много ниш можно проверить за вечер, если стабильно собирать сигналы.",
-    "dependencies": "Google News RSS, CSV, Slack webhook.",
+    "dependencies": "Google News RSS, CSV, Discord webhook.",
     "first_steps": ["Выбрать город или район", "Составить словарь болей и вывести топ-10 сигналов"]
   },
   {
@@ -52,7 +52,7 @@
     "problem": "После первого контакта с клиентом часто теряются follow-up письма и звонки.",
     "mvp": "Таблица лидов с автоматическим напоминанием, кому написать сегодня.",
     "why_now": "Даже без сложного CRM можно быстро поднять конверсию дисциплиной follow-up.",
-    "dependencies": "Google Sheets, Gmail labels, Slack webhook.",
+    "dependencies": "Google Sheets, Gmail labels, Discord webhook.",
     "first_steps": ["Описать 4 статуса лида", "Сделать daily reminder по просроченным контактам"]
   },
   {
@@ -60,7 +60,7 @@
     "problem": "Много мелких задач можно делегировать агентам, но нет очереди и контроля результата.",
     "mvp": "Очередь задач в JSON/Sheet: задача, владелец, инструмент, статус, ссылка на результат.",
     "why_now": "Агентные инструменты становятся полезнее, когда есть простая система управления.",
-    "dependencies": "GitHub Issues или Google Sheets, Slack webhook.",
+    "dependencies": "GitHub Issues или Google Sheets, Discord webhook.",
     "first_steps": ["Описать схему задачи", "Сделать ежедневный report: что готово, что застряло"]
   },
   {
@@ -68,7 +68,7 @@
     "problem": "Ответы клиентам повторяются, но знания остаются в чатах и голове команды.",
     "mvp": "Сбор частых вопросов и авто-подсказка лучшего ответа оператору.",
     "why_now": "Даже ручная база знаний быстро окупается, если обновлять её ежедневно.",
-    "dependencies": "FAQ docs, Slack/Telegram export, search index.",
+    "dependencies": "FAQ docs, Discord/Telegram export, search index.",
     "first_steps": ["Собрать 30 повторяющихся вопросов", "Сделать шаблон карточки ответа"]
   },
   {
@@ -84,15 +84,15 @@
     "problem": "Много AI-инструментов выглядят интересно, но непонятно, где есть деньги.",
     "mvp": "Доска идей с колонками: pain, buyer, price, MVP, first customer.",
     "why_now": "AI SaaS можно проверять маленькими вертикальными MVP.",
-    "dependencies": "Markdown/Notion/Sheets, Slack digest.",
+    "dependencies": "Markdown/Notion/Sheets, Discord digest.",
     "first_steps": ["Собрать 20 кейсов монетизации", "Оценить каждый по buyer urgency"]
   },
   {
     "title": "Personal ops command center",
     "problem": "Задачи, финансы, обучение и здоровье живут в разных местах.",
-    "mvp": "Ежедневный Slack-brief: календарь, задачи, деньги, обучение, один главный фокус.",
+    "mvp": "Ежедневный Discord-brief: календарь, задачи, деньги, обучение, один главный фокус.",
     "why_now": "Автоматизация личной операционки даёт быстрый эффект без сложного продукта.",
-    "dependencies": "Calendar, Sheets, Slack webhook.",
+    "dependencies": "Calendar, Sheets, Discord webhook.",
     "first_steps": ["Выбрать 5 ежедневных метрик", "Сделать утренний digest"]
   },
   {
@@ -108,7 +108,7 @@
     "problem": "После изменений в веб-приложении легко пропустить визуальные и UX-регрессии.",
     "mvp": "Playwright-скрипт открывает ключевые страницы, делает screenshots и пишет summary.",
     "why_now": "Browser automation хорошо подходит для регулярной проверки интерфейсов.",
-    "dependencies": "Playwright, GitHub Actions, Slack webhook.",
+    "dependencies": "Playwright, GitHub Actions, Discord webhook.",
     "first_steps": ["Выбрать 3 критичных сценария", "Сделать screenshot diff или checklist"]
   },
   {
@@ -116,7 +116,7 @@
     "problem": "В статьях и видео часто есть идеи продуктов, но они не превращаются в backlog.",
     "mvp": "Дайджест материалов с полем: какую фичу или продукт можно построить из этого инсайта.",
     "why_now": "Поток AI-контента огромный; выигрывает тот, кто быстро превращает знания в эксперименты.",
-    "dependencies": "RSS, YouTube feeds, Slack webhook.",
+    "dependencies": "RSS, YouTube feeds, Discord webhook.",
     "first_steps": ["Добавить поле product angle в digest", "Раз в неделю выбирать одну идею на прототип"]
   }
 ]

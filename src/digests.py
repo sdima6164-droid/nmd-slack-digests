@@ -36,7 +36,7 @@ def fetch_url(url: str, timeout: int = 20) -> str:
     request = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "nmd-slack-digests/1.0 (+https://github.com/)",
+            "User-Agent": "nmd-discord-digests/1.0 (+https://github.com/)",
             "Accept": "application/rss+xml, application/xml, text/xml, */*",
         },
     )
@@ -216,9 +216,15 @@ def collect_configured_items(config: dict, max_per_source: int = 8) -> list[Dige
     )
 
 
-def slack_link(url: str, title: str) -> str:
-    clean_title = title.replace("|", "-").replace("\n", " ").strip()
-    return f"<{url}|{clean_title}>"
+def markdown_link(url: str, title: str) -> str:
+    clean_title = title.replace("[", "(").replace("]", ")").replace("\n", " ").strip()
+    return f"[{clean_title}]({url})"
+
+
+def truncate_for_discord(message: str, limit: int = 2000) -> str:
+    if len(message) <= limit:
+        return message
+    return message[: limit - 1].rstrip() + "…"
 
 
 def short_summary(value: str, max_len: int = 180) -> str:
@@ -245,7 +251,7 @@ def format_items(title: str, items: list[DigestItem], footer: str, limit: int = 
     for index, item in enumerate(items[:limit], start=1):
         summary = short_summary(item.summary)
         suffix = f" — {summary}" if summary else ""
-        lines.append(f"{index}. {slack_link(item.url, item.title)}")
+        lines.append(f"{index}. {markdown_link(item.url, item.title)}")
         lines.append(f"   Источник: {item.source}{suffix}")
     lines.extend(["", f"*Краткий итог:* {build_brief_summary(items[:limit], 'Свежих материалов по заданным фильтрам сегодня не найдено.')}"])
     lines.append(f"*Что сделать дальше:* {footer}")
@@ -281,8 +287,8 @@ def build_ideas_message(ideas: list[dict], day: dt.date) -> str:
     return "\n".join(lines)
 
 
-def post_to_slack(webhook_url: str, message: str) -> None:
-    payload = json.dumps({"text": message}).encode("utf-8")
+def post_to_discord(webhook_url: str, message: str) -> None:
+    payload = json.dumps({"content": truncate_for_discord(message)}).encode("utf-8")
     request = urllib.request.Request(
         webhook_url,
         data=payload,
@@ -292,7 +298,7 @@ def post_to_slack(webhook_url: str, message: str) -> None:
     with urllib.request.urlopen(request, timeout=20) as response:
         body = response.read().decode("utf-8", errors="replace")
         if response.status >= 300:
-            raise RuntimeError(f"Slack webhook failed: {response.status} {body}")
+            raise RuntimeError(f"Discord webhook failed: {response.status} {body}")
 
 
 def build_weather_message() -> str:
@@ -324,15 +330,15 @@ def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stderr, "reconfigure"):
         sys.stderr.reconfigure(encoding="utf-8")
 
-    parser = argparse.ArgumentParser(description="Build and post free Slack digests.")
+    parser = argparse.ArgumentParser(description="Build and post free Discord digests.")
     parser.add_argument("digest", choices=["weather", "youtube", "ideas"])
     parser.add_argument("--dry-run", action="store_true", help="Print message instead of posting.")
     args = parser.parse_args(argv)
 
     builders = {
-        "weather": ("SLACK_WEBHOOK_WEATHER", build_weather_message),
-        "youtube": ("SLACK_WEBHOOK_AI_YOUTUBE", build_youtube_message),
-        "ideas": ("SLACK_WEBHOOK_IDEAS", build_project_ideas_message),
+        "weather": ("DISCORD_WEBHOOK_WEATHER", build_weather_message),
+        "youtube": ("DISCORD_WEBHOOK_AI_YOUTUBE", build_youtube_message),
+        "ideas": ("DISCORD_WEBHOOK_IDEAS", build_project_ideas_message),
     }
     env_name, builder = builders[args.digest]
     message = builder()
@@ -346,7 +352,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Missing environment variable: {env_name}", file=sys.stderr)
         return 2
 
-    post_to_slack(webhook_url, message)
+    post_to_discord(webhook_url, message)
     return 0
 
 

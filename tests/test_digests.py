@@ -12,6 +12,7 @@ from src.digests import (
     parse_rss,
     pick_daily_ideas,
     score_item,
+    truncate_for_discord,
 )
 
 
@@ -86,7 +87,7 @@ class DigestTests(unittest.TestCase):
 
         self.assertEqual(result, [fresh])
 
-    def test_format_items_uses_slack_links_and_limit(self):
+    def test_format_items_uses_discord_links_and_limit(self):
         items = [
             DigestItem("First item", "https://example.com/1", "A", None, "Useful summary"),
             DigestItem("Second item", "https://example.com/2", "B", None, ""),
@@ -95,9 +96,17 @@ class DigestTests(unittest.TestCase):
         message = format_items("Digest", items, "Что важно", limit=1)
 
         self.assertIn("*Digest*", message)
-        self.assertIn("<https://example.com/1|First item>", message)
+        self.assertIn("[First item](https://example.com/1)", message)
         self.assertIn("*Краткий итог:*", message)
         self.assertNotIn("Second item", message)
+
+    def test_truncate_for_discord_keeps_message_under_limit(self):
+        message = "A" * 2500
+
+        result = truncate_for_discord(message, limit=2000)
+
+        self.assertLessEqual(len(result), 2000)
+        self.assertTrue(result.endswith("…"))
 
     def test_pick_daily_ideas_is_stable_for_date(self):
         ideas = [
